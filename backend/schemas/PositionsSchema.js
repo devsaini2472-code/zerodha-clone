@@ -1,8 +1,8 @@
 const {Schema} = require("mongoose");
 
-const PositionSchema = new Schema({
+const PositionsSchema = new Schema({
     product: String,
-    name: Number,
+    name: String,
     qty: Number,
     avg: Number,
     price: Number,

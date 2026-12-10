@@ -1,7 +1,7 @@
-const {model} = require("mongoose");
+const { model } = require("mongoose");
+const { PositionsSchema } = require('../schemas/PositionsSchema');
 
-const {PositionsSchema} = require('../schemas/PositionsSchema');
+const PositionsModel = new model("position", PositionsSchema);
+ 
 
-cont PositionsModel = new model("position ", PoitionsSchema);
-
-module.exports = {PositionsModel};
+module.exports = { PositionsModel };  
