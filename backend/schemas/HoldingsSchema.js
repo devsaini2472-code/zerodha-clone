@@ -7,6 +7,12 @@ const HoldingsSchema = new Schema({
     price: Number,
     net: String,
     day: String,
+
+    userId:{
+        type: Schema.Types.ObjectId,
+        ref: "user",
+        required: true
+    }
 });
 
 module.exports = {HoldingsSchema };
