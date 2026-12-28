@@ -1,11 +1,14 @@
 import React, {useState} from "react";
+import {useNavigate} from "react-router-dom";
 
 function Login() {
+  
+    const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
-
+    
     const handleLogin = async (e) => {
         e.preventDefault();
 
@@ -23,7 +26,12 @@ function Login() {
             });
 
             const data = await response.json();
-            setMessage(data.message);
+            if(response.ok){
+                navigate("/");
+            }
+            else{
+                setMessage(data.message);
+            }
         }
         catch(error){
             console.log("Login error:", error);

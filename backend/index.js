@@ -266,6 +266,8 @@ app.post("/login", async(req, res) =>{
   }
 });
 
+
+
 app.post("/logout", (req, res) =>{
   res.clearCookie("token", {
     httpOnly: true,
@@ -592,6 +594,14 @@ app.get("/order/:id", authMiddleware, async(req, res) =>{
       message: "Internal server error"
     });
   }
+});
+
+
+app.get("/me", authMiddleware, (req, res) => {
+  res.status(200).json({
+    loggedIn: true,
+    userId: req.user.id
+  });
 });
 
 app.listen(PORT, () =>{
