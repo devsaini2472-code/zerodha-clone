@@ -1,10 +1,27 @@
-import React, {useState}from "react";
+import React, {useState, useEffect, useRef}from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+
+  const profileRef = useRef(null);
+  useEffect(() =>{
+    const handleClickOutside = (event) => {
+      if(profileRef.current && !profileRef.current.contains(event.target)){
+        setIsProfileDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () =>{
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const navigate = useNavigate();
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
@@ -12,6 +29,21 @@ const Menu = () => {
 
    const handleProfileClick = (index) => {
     setIsProfileDropdownOpen(!isProfileDropdownOpen);
+  };
+
+  const handleLogout = async() =>{
+    try{
+      const response = await fetch("http://localhost:3002/logout", {
+        method: "POST",
+        credentials: "include"
+      });
+      if(response.ok){
+        navigate("/login");
+      }
+    }
+    catch(error){
+      console.log("Logout error:", error);
+    }
   };
 
   const menuClass = "menu";
@@ -65,11 +97,17 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
+      <div className="profile-section" ref={profileRef}>  
         <div className="profile" onClick={handleProfileClick}>
           <div className="avatar">ZU</div>
           <p className="username">USERID</p>
         </div>
-        
+        {isProfileDropdownOpen && (
+          <div className="profile-dropdown">
+            <button onClick={handleLogout}>Logout</button>
+          </div>
+        )}
+      </div>   
       </div>
     </div>
   );

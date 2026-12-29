@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./index.css";
 import Home from "./components/Home";
 import Login from "./components/login"
+import ProtectedRoute from "./auth/ProtectedRoute";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -11,7 +12,10 @@ root.render(
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/*" element={<Home />} />
+        <Route path="/*" element={
+          <ProtectedRoute>
+            <Home />
+          </ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>
